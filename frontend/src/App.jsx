@@ -20,11 +20,44 @@ function App() {
   // state
 
   // store the current week
+  const weekNumber = 7
 
   // store the selected date
+  const selectedDate = ""
 
   // store weekly schedule data
-
+  const schedule = [
+    {
+      weekday: "Monday",
+      date: "",
+      dailyInfo: "",
+      dayDocUrl: ""
+    },
+    {
+      weekday: "Tuesday",
+      date: "",
+      dailyInfo: "",
+      dayDocUrl: ""
+    },
+    {
+      weekday: "Wednesday",
+      date: "",
+      dailyInfo: "",
+      dayDocUrl: ""
+    },
+    {
+      weekday: "Thursday",
+      date: "",
+      dailyInfo: "",
+      dayDocUrl: ""
+    },
+    {
+      weekday: "Friday",
+      date: "",
+      dailyInfo: "",
+      dayDocUrl: ""
+    }
+  ]
   // store daily checklist status - later
 
   // store weekly reminders status - later
