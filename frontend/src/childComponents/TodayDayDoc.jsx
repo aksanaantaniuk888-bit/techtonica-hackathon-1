@@ -1,35 +1,90 @@
 // 1. imports
 
+
 // 2. function
 
 function TodayDayDoc() {
 
-    // state and functions - later
+    // receive the selected date from parent
+
+    // receive the day doc link from parent
+
+    // store personal notes
+
+    // store selected files
+
+    // store self-assessment score
+
+    // save the review after submit
+
+    // update technical progress
+
 
     // 3. return
-    // open a link in separate page - put the link 
 
     return (
         <section>
-            <h2>Today Day Doc </h2>
 
-            <p>
-                If Day Lead: <a href="link" target="_blank"
-                    rel="noopener noreferrer" >Open Day Lead Doc</a>
-            </p>
+            <h2>Today's Day Doc</h2>
 
-            <details>
-                <summary>If 1:1 Meeting: Show Documents</summary>
+            {/* display selected date */}
 
-                <ul>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >1:1s</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >WRAP</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Weekly Survey</a></li>
-                </ul>
-            </details>
+            <p>Date</p>
+
+            {/* display day doc link */}
+
+            <a href="#">Open Day Doc</a>
+
+            <form>
+
+                {/* personal notes */}
+
+                <div>
+                    <label htmlFor="notes">Input your notes</label>
+
+                    <textarea
+                        id="notes"
+                        rows={5}
+                        placeholder={
+                            "What was today's topic about?\n" +
+                            "What went well?\n" +
+                            "What was difficult?\n" +
+                            "What should I review again?"
+                        }
+                    />
+                </div>
+
+                {/* upload files */}
+
+                <div>
+                    <label htmlFor="file">Upload any file</label>
+                    <input type="file" id="file" multiple />
+                </div>
+
+                {/* self-assessment */}
+
+                <p>How well do you understand this topic?</p>
+
+                <div>
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((score) => (
+
+                        <label key={score}>
+                            <input
+                                type="radio"
+                                name="rating"
+                                value={score}
+                            />
+                            {score}
+                        </label>
+
+                    ))}
+                </div>
+
+                {/* submit the review */}
+
+                <button type="button">Submit</button>
+
+            </form>
 
         </section>
     )
