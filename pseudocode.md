@@ -551,3 +551,287 @@ fetch(), JSON, async/await, arrays, objects, postgresql
 
 
 
+App.jsx
+│
+├── Header.jsx
+├── WeekInfo.jsx
+├── WeeklyCalendar.jsx
+│   └── DayCard.jsx (x5)
+│
+├── TodayDayDoc.jsx
+├── AdditionalResponsibilities.jsx
+├── WeeklyProgress.jsx
+├── DailyChecklist.jsx
+├── WeeklyReminders.jsx
+└── ScheduleMeeting.jsx
+
+// 1. header
+
+function Header() {
+
+  return (
+    // create a header
+    // display the app name using h1
+    // display the app description using p
+    // display the program slogan using span
+    // display the bridge logo using img
+  )
+}
+
+
+// 2. week information
+
+function WeekInfo() {
+
+  // get the current date using new Date()
+  // find the current program week
+  // get the start and end dates
+  // change the week when clicking a button
+
+  return (
+    // create a section
+    // display the week number
+    // attach a calendar link using a and href
+    // display the week date range using span
+    // add a previous week button
+    // add a next week button
+  )
+}
+
+
+// 3. weekly calendar
+
+function WeeklyCalendar() {
+
+  // get weekly data from the shared sheet
+  // match the information with each date
+  // pass daily information to DayCard using props
+  // use map() to display five day cards
+
+  return (
+    // create a section
+    // display five DayCard components
+  )
+}
+
+
+// 4. day card
+
+function DayCard() {
+
+  // receive daily information using props
+  // get the weekday and date
+  // get the full cell content from shared sheet column c
+  // find the text starting with "day doc" in column d
+  // use startsWith() to identify the day doc
+  // get the hyperlink from the matching cell
+  // find scheduled meetings for the selected date
+  // check for ooo using includes()
+
+  return (
+    // create a div
+    // display the weekday and date using h3
+    // display daily information from column c using p
+    // display the day doc link using a and href
+    // display ooo if applicable
+    // display scheduled meeting name and time
+    // attach the calendar link to the meeting
+  )
+}
+
+
+// 5. today's day doc
+
+function TodayDayDoc() {
+
+  // get the day doc link for the selected date
+  // store personal notes using useState()
+  // store selected files
+  // store the selected rating using useState()
+  // use map() to create rating options from 1 to 10
+  // collect information when clicking submit
+  // save the notes, files, and rating
+  // update technical progress through App
+
+  return (
+    // create a section
+    // display the section title using h2
+    // add the day doc link using a and href
+
+    // create a form
+    // add a textarea for personal notes
+    // add placeholder questions:
+    // what was today's topic about?
+    // what went well?
+    // what was difficult?
+    // what should i review again?
+
+    // add input type="file"
+    // allow multiple files
+    // display the self-assessment question
+    // create rating options using input type="radio"
+    // display numbers from 1 to 10
+    // add a submit button
+  )
+}
+
+
+// 6. additional responsibilities
+
+function AdditionalResponsibilities() {
+
+  // store or receive document links
+
+  return (
+    // create a section
+    // display the section title using h2
+    // display if day lead
+    // add the day lead document link
+    // display if 1:1 meeting
+    // create an expandable list using details and summary
+    // display show documents
+    // create a list using ul and li
+    // add the 1:1s document link
+    // add the wrap document link
+    // add the weekly survey link
+  )
+}
+
+
+// 7. weekly progress
+
+function WeeklyProgress() {
+
+  // receive progress data from App using props
+
+  // technical progress:
+  // get all self-assessment scores
+  // calculate the sum using reduce()
+  // calculate the average score
+  // convert the average score into a percentage
+  // exclude missing scores and ooo days
+
+  // communication progress:
+  // get all applicable checklist tasks
+  // find completed tasks using filter()
+  // count tasks using length
+  // exclude duplicate tasks
+  // exclude daily tasks on ooo days
+  // divide completed tasks by total tasks
+  // multiply the result by 100
+
+  // overall progress:
+  // add technical and communication progress
+  // divide the result by 2
+  // round percentages using Math.round()
+  // handle missing data before calculating percentages
+
+  return (
+    // create a section
+    // display the section title using h2
+    // display the overall progress bar using progress
+    // display the percentage using span
+    // create an expandable section using details
+    // display the technical progress bar
+    // display the technical progress percentage
+    // display the communication progress bar
+    // display the communication progress percentage
+  )
+}
+
+
+// 8. daily checklist
+
+function DailyChecklist() {
+
+  // receive checklist data from App using props
+  // check if the selected day is friday
+  // use getDay() to identify friday
+  // add extra weekly tasks on friday
+  // use onChange to update checkbox status
+  // save daily task status by date
+  // save weekly task status by week
+  // update communication progress through App
+
+  return (
+    // create a section
+    // display the section title using h2
+    // add the calendar link without a checkbox
+
+    // create a checkbox and link for check shared sheet
+    // create a checkbox and link for check participant channel
+    // create a checkbox and link for ask a question in #tech-help
+    // create a checkbox and link for end-of-day review checklist
+
+    // if friday, display additional tasks at the top:
+    // weekly survey
+    // retro tab
+    // personal growth
+
+    // use input type="checkbox"
+    // connect labels using id and htmlFor
+    // keep completed tasks visible
+  )
+}
+
+
+// 9. weekly reminders
+
+function WeeklyReminders() {
+
+  // receive weekly task data from App using props
+  // use onChange to update checkbox status
+  // keep completed tasks checked through friday
+  // reset tasks for a new week
+  // keep previous weeks in history
+  // synchronize matching tasks with DailyChecklist
+  // open ScheduleMeeting when selecting a meeting to schedule
+  // keep meeting scheduling and completion separate
+  // update communication progress through App
+
+  return (
+    // create a section
+    // display the section title using h2
+
+    // create a checkbox and calendar link for mentor meeting
+    // create a checkbox and calendar link for 1:1 call
+    // create a checkbox and slack link for communication practice
+    // create a checkbox and slack link for feedback practice
+    // create a checkbox and link for weekly survey
+    // create a checkbox and link for retro tab
+    // create a checkbox and link for personal growth
+
+    // use input type="checkbox"
+    // connect labels using id and htmlFor
+    // keep completed tasks visible
+    // do not cross out completed tasks
+  )
+}
+
+
+// 10. schedule meeting
+
+function ScheduleMeeting() {
+
+  // receive the selected meeting type using props
+  // store the selected date using useState()
+  // store the selected time using useState()
+  // use onChange to update the date and time
+  // use onSubmit to save the meeting
+  // use event.preventDefault() to prevent page refresh
+  // validate the date and time
+  // find the corresponding weekday
+  // send meeting data to App
+  // update the matching day card in WeeklyCalendar
+  // close the form after saving
+
+  return (
+    // create a section
+    // display the section title using h2
+    // display the selected meeting type
+    // create a form
+    // add input type="date"
+    // add input type="time"
+    // add a save meeting button
+  )
+}
