@@ -10,6 +10,7 @@ import DailyChecklist from './childComponents/DailyChecklist.jsx'
 import WeeklyReminders from './childComponents/WeeklyReminders.jsx'
 import ScheduleMeeting from './childComponents/ScheduleMeeting.jsx'
 
+import { useState } from 'react'
 import './App.css'
 
 
@@ -23,7 +24,7 @@ function App() {
   const weekNumber = 7
 
   // store the selected date
-  const selectedDate = ""
+  const [selectedWeekday, setSelectedWeekday] = useState("Monday")
 
   // store weekly schedule data
   const schedule = [
@@ -77,7 +78,17 @@ function App() {
 
   // select a day
 
-  // find the day doc for the selected date
+  function handleSelectDay(day) {
+    setSelectedWeekday(day.weekday)
+  }
+
+  // find the day doc for the selected day
+
+  const selectedDay = schedule.find(
+    (day) => day.weekday === selectedWeekday
+  )
+
+
 
   // calculate weekly progress - later
 
@@ -91,13 +102,16 @@ function App() {
 
       <WeekInfo />
 
-      <WeeklyCalendar />
+      <WeeklyCalendar
+        schedule={schedule}
+        onSelectDay={handleSelectDay}
+      />
 
       <main>
 
         <div className="left-column">
 
-          <TodayDayDoc />
+          <TodayDayDoc day={selectedDay} />
 
           <AdditionalResponsibilities />
 

@@ -3,7 +3,7 @@
 
 // 2. function
 
-function TodayDayDoc() {
+function TodayDayDoc({ day }) {
 
     // receive the selected date from parent
 
@@ -27,13 +27,27 @@ function TodayDayDoc() {
 
             <h2>Today's Day Doc</h2>
 
-            {/* display selected date */}
+            {/* display selected weekday and date */}
 
-            <p>Date</p>
+            <p>{day.weekday} {day.date}</p>
 
             {/* display day doc link */}
 
-            <a href="#">Open Day Doc</a>
+            {day.dayDocUrl ? (
+
+                <a
+                    href={day.dayDocUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Open Day Doc
+                </a>
+
+            ) : (
+
+                <p>No Day Doc</p>
+
+            )}
 
             <form>
 

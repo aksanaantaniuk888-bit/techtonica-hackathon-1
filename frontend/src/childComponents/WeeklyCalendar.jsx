@@ -4,27 +4,28 @@ import DayCard from './DayCard.jsx'
 
 // 2. function
 
-function WeeklyCalendar() {
+function WeeklyCalendar({ schedule, onSelectDay }) {
 
-    // receive weekly dates from parent
+    // receive schedule data from parent
 
-    // receive daily information and day doc links
+    // pass day doc url to each day card
 
-    // create day cards using map - later
-
-    // pass daily information to each day card - later
-
+    // pass daily info and day lead - later
 
     // 3. return
 
     return (
         <section>
 
-            <DayCard />
-            <DayCard />
-            <DayCard />
-            <DayCard />
-            <DayCard />
+            {schedule.map((day) => (
+
+                <DayCard
+                    key={day.weekday}
+                    day={day}
+                    onSelectDay={onSelectDay}
+                />
+
+            ))}
 
         </section>
     )
