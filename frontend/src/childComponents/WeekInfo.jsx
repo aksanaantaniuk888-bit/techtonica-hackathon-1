@@ -1,35 +1,38 @@
 // 1. imports
 
+
 // 2. function
 
 function WeekInfo() {
 
-    // state and functions - later
+    // receive the week number from parent
+
+    // receive the start and end dates from parent
+
+    // change to the previous week
+
+    // change to the next week
+
 
     // 3. return
-    // open a link in separate page - put the link 
 
     return (
         <section>
-            <h2>Week Info</h2>
 
-            <p>
-                If Day Lead: <a href="link" target="_blank"
-                    rel="noopener noreferrer" >Open Day Lead Doc</a>
-            </p>
+            {/* display week number and calendar link */}
 
-            <details>
-                <summary>If 1:1 Meeting: Show Documents</summary>
+            <a href="#">Week Number</a>
 
-                <ul>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >1:1s</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >WRAP</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Weekly Survey</a></li>
-                </ul>
-            </details>
+            {/* display the date range */}
+
+            <span> | Date Range</span>
+
+            {/* week navigation */}
+
+            <div>
+                <button type="button">Previous Week</button>
+                <button type="button">Next Week</button>
+            </div>
 
         </section>
     )
