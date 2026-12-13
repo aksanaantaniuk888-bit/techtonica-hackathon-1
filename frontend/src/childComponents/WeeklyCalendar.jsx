@@ -1,35 +1,31 @@
 // 1. imports
 
+import DayCard from './DayCard.jsx'
+
 // 2. function
 
-function WeeklyCalendar() {
+function WeeklyCalendar({ schedule, onSelectDay }) {
 
-    // state and functions - later
+    // receive schedule data from parent
+
+    // pass day doc url to each day card
+
+    // pass daily info and day lead - later
 
     // 3. return
-    // open a link in separate page - put the link 
 
     return (
         <section>
-            <h2>Weekly Calendar</h2>
 
-            <p>
-                If Day Lead: <a href="link" target="_blank"
-                    rel="noopener noreferrer" >Open Day Lead Doc</a>
-            </p>
+            {schedule.map((day) => (
 
-            <details>
-                <summary>If 1:1 Meeting: Show Documents</summary>
+                <DayCard
+                    key={day.weekday}
+                    day={day}
+                    onSelectDay={onSelectDay}
+                />
 
-                <ul>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >1:1s</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >WRAP</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Weekly Survey</a></li>
-                </ul>
-            </details>
+            ))}
 
         </section>
     )

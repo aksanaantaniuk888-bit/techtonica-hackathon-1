@@ -1,43 +1,63 @@
 // 1. imports
 
+
 // 2. function
 
 function WeeklyReminders() {
 
-    // state and functions - later
+    // save weekly checkbox status - later
+
+    // open schedule meeting form - later
+
+    // update communication progress - later
 
     // 3. return
-    // open a link in separate page - put the link 
 
     return (
         <section>
             <h2>Weekly Reminders</h2>
 
-            <p>
-                If Day Lead: <a href="link" target="_blank"
-                    rel="noopener noreferrer" >Open Day Lead Doc</a>
-            </p>
+            <div>
+                <input type="checkbox" id="mentor-meeting" />
+                <label htmlFor="mentor-meeting">Mentor Meeting</label>
+                <a href="#"> Calendar</a>
+            </div>
 
-            <details>
-                <summary>If 1:1 Meeting: Show Documents</summary>
+            <div>
+                <input type="checkbox" id="one-on-one" />
+                <label htmlFor="one-on-one">1:1 Call</label>
+                <a href="#"> Calendar</a>
+            </div>
 
-                <ul>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Mentor Meeting</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >1:1 Call</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Communication Practice</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Feedback Practice</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Weekly Survey</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Retro Tab</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Personal Growth</a></li>
-                </ul>
-            </details>
+            <div>
+                <input type="checkbox" id="communication" />
+                <label htmlFor="communication">Communication Practice</label>
+                <a href="#"> Check Slack</a>
+            </div>
+
+            <div>
+                <input type="checkbox" id="feedback" />
+                <label htmlFor="feedback">Feedback Practice</label>
+                <a href="#"> Check Slack</a>
+            </div>
+
+            <div>
+                <input type="checkbox" id="weekly-survey" />
+                <label htmlFor="weekly-survey">Weekly Survey</label>
+                <a href="#"> Open Link</a>
+            </div>
+
+            <div>
+                <input type="checkbox" id="retro-tab" />
+                <label htmlFor="retro-tab">Retro Tab</label>
+                <a href="#"> Open Link</a>
+            </div>
+
+            <div>
+                <input type="checkbox" id="personal-growth" />
+                <label htmlFor="personal-growth">Personal Growth</label>
+                <a href="#"> Open Link</a>
+            </div>
 
         </section>
     )

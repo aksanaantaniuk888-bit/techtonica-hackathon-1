@@ -1,36 +1,39 @@
 // 1. imports
 
+
 // 2. function
 
 function ScheduleMeeting() {
 
-    // state and functions - later
+    // receive the selected meeting type - later
+
+    // save the selected date and time - later
+
+    // update the weekly calendar - later
 
     // 3. return
-    // open a link in separate page - put the link 
 
     return (
         <section>
             <h2>Schedule Meeting</h2>
 
-            <p>
-                If Day Lead: <a href="link" target="_blank"
-                    rel="noopener noreferrer" >Open Day Lead Doc</a>
-            </p>
+            <p>Mentor Meeting</p>
 
-            <details>
-                <summary>If 1:1 Meeting: Show Documents</summary>
+            <form>
 
-                <ul>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >1:1s</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >WRAP</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Weekly Survey</a></li>
-                </ul>
-            </details>
+                <div>
+                    <label htmlFor="meeting-date">Date</label>
+                    <input type="date" id="meeting-date" />
+                </div>
 
+                <div>
+                    <label htmlFor="meeting-time">Time</label>
+                    <input type="time" id="meeting-time" />
+                </div>
+
+                <button type="button">Save Meeting</button>
+
+            </form>
         </section>
     )
 }
