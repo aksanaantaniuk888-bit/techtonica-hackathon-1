@@ -1,36 +1,38 @@
 // 1. imports
 
+
 // 2. function
 
 function WeeklyProgress() {
 
-    // state and functions - later
+    // calculate technical progress - later
+
+    // calculate communication progress - later
+
+    // calculate overall progress - later
 
     // 3. return
-    // open a link in separate page - put the link 
 
     return (
         <section>
             <h2>Weekly Progress</h2>
 
-            <p>
-                If Day Lead: <a href="link" target="_blank"
-                    rel="noopener noreferrer" >Open Day Lead Doc</a>
-            </p>
+            <p>Overall Progress</p>
+            <progress value={0} max={100} />
+            <span> 0%</span>
 
             <details>
-                <summary>If 1:1 Meeting: Show Documents</summary>
+                <summary>Show Progress Details</summary>
 
-                <ul>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >1:1s</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >WRAP</a></li>
-                    <li><a href="link" target="_blank"
-                        rel="noopener noreferrer" >Weekly Survey</a></li>
-                </ul>
+                <p>Technical Progress</p>
+                <progress value={0} max={100} />
+                <span> 0%</span>
+
+                <p>Communication Progress</p>
+                <progress value={0} max={100} />
+                <span> 0%</span>
+
             </details>
-
         </section>
     )
 }
