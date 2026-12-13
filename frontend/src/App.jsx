@@ -10,7 +10,7 @@ import DailyChecklist from './childComponents/DailyChecklist.jsx'
 import WeeklyReminders from './childComponents/WeeklyReminders.jsx'
 import ScheduleMeeting from './childComponents/ScheduleMeeting.jsx'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 
@@ -59,6 +59,14 @@ function App() {
       dayDocUrl: ""
     }
   ]
+  // get schedule data from the backend
+
+  useEffect(() => {
+    fetch("http://localhost:3000/api/schedule")
+      .then((response) => response.json())
+      .then((data) => console.log(data))
+      .catch((error) => console.error(error))
+  }, [])
   // store daily checklist status - later
 
   // store weekly reminders status - later
