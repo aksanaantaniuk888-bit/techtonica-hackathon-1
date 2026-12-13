@@ -551,3 +551,687 @@ fetch(), JSON, async/await, arrays, objects, postgresql
 
 
 
+App.jsx
+│
+├── Header.jsx
+├── WeekInfo.jsx
+├── WeeklyCalendar.jsx
+│   └── DayCard.jsx (x5)
+│
+├── TodayDayDoc.jsx
+├── AdditionalResponsibilities.jsx
+├── WeeklyProgress.jsx
+├── DailyChecklist.jsx
+├── WeeklyReminders.jsx
+└── ScheduleMeeting.jsx
+
+// 1. header
+
+// 1. header
+
+function Header() {
+
+  return (
+
+    // create a header
+    <header>
+
+      {/* display the app name using h1 */}
+      <h1>TeCohort Hub</h1>
+
+      {/* display the app description using p */}
+      <p>Daily tasks, documents, and reminders in one place</p>
+
+      {/* display the program slogan using span */}
+      <span>#BridgeTheTechGap</span>
+
+      {/* display the bridge logo using img */}
+      {/* add the logo later */}
+
+    </header>
+  )
+}
+
+export default Header
+
+
+// 2. week information
+
+// 2. week information
+
+function WeekInfo() {
+
+  // get the current date using new Date()
+  // find the current program week
+  // get the start and end dates
+  // change the week when clicking a button
+
+  return (
+
+    // create a section
+    <section>
+
+      <div>
+
+        {/* display the week number */}
+        {/* attach a calendar link using a and href */}
+        <a href="#">Week 7</a>
+
+        {/* display the week date range using span */}
+        <span> | Nov 23 – Nov 27</span>
+
+      </div>
+
+      <div>
+
+        {/* add a previous week button */}
+        <button type="button">Previous Week</button>
+
+        {/* add a next week button */}
+        <button type="button">Next Week</button>
+
+      </div>
+
+    </section>
+  )
+}
+
+export default WeekInfo
+
+// 3. weekly calendar
+
+import DayCard from './DayCard.jsx'
+
+// 3. weekly calendar
+
+function WeeklyCalendar() {
+
+  // get weekly data from the shared sheet
+  // match the information with each date
+  // pass daily information to DayCard using props
+  // use map() to display five day cards
+
+  return (
+
+    // create a section
+    <section>
+
+      {/* display five DayCard components */}
+
+      <DayCard />
+
+      <DayCard />
+
+      <DayCard />
+
+      <DayCard />
+
+      <DayCard />
+
+    </section>
+  )
+}
+
+export default WeeklyCalendar
+
+// 4. day card
+
+// 4. day card
+
+function DayCard() {
+
+  // receive daily information using props
+  // get the weekday and date
+  // get the full cell content from shared sheet column c
+  // find the text starting with "day doc" in column d
+  // use startsWith() to identify the day doc
+  // get the hyperlink from the matching cell
+  // find scheduled meetings for the selected date
+  // check for ooo using includes()
+
+  return (
+
+    // create a div
+    <div>
+
+      {/* display the weekday and date using h3 */}
+      <h3>Weekday and Date</h3>
+
+      {/* display daily information from column c using p */}
+      <p>Daily information</p>
+
+      {/* display the day doc link using a and href */}
+      <a href="#">Day Doc</a>
+
+      {/* display ooo if applicable */}
+      {/* add later */}
+
+      {/* display scheduled meeting name and time */}
+      {/* attach the calendar link to the meeting */}
+      {/* add later */}
+
+    </div>
+  )
+}
+
+export default DayCard
+
+
+// 5. today's day doc
+
+// 5. today's day doc
+
+function TodayDayDoc() {
+
+  // get the day doc link for the selected date
+  // store personal notes using useState()
+  // store selected files
+  // store the selected rating using useState()
+  // use map() to create rating options from 1 to 10
+  // collect information when clicking submit
+  // save the notes, files, and rating
+  // update technical progress through App
+
+  return (
+
+    // create a section
+    <section>
+
+      {/* display the section title using h2 */}
+      <h2>Today's Day Doc</h2>
+
+      {/* add the day doc link using a and href */}
+      <a href="#">Open Day Doc</a>
+
+      {/* create a form */}
+      <form>
+
+        <div>
+
+          <label htmlFor="notes">Input your notes</label>
+
+          {/* add a textarea for personal notes */}
+
+          {/* add placeholder questions: */}
+          {/* what was today's topic about? */}
+          {/* what went well? */}
+          {/* what was difficult? */}
+          {/* what should i review again? */}
+
+          <textarea
+            id="notes"
+            rows={5}
+            placeholder={
+              "What was today's topic about?\n" +
+              "What went well?\n" +
+              "What was difficult?\n" +
+              "What should I review again?"
+            }
+          />
+
+        </div>
+
+        <div>
+
+          {/* add input type="file" */}
+          {/* allow multiple files */}
+
+          <label htmlFor="file">Upload any file</label>
+          <input type="file" id="file" multiple />
+
+        </div>
+
+        <div>
+
+          {/* display the self-assessment question */}
+          <p>How well do you understand this topic?</p>
+
+          {/* create rating options using input type="radio" */}
+          {/* display numbers from 1 to 10 */}
+
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((score) => (
+            <label key={score}>
+
+              <input
+                type="radio"
+                name="rating"
+                value={score}
+              />
+
+              {score}
+
+            </label>
+          ))}
+
+        </div>
+
+        {/* add a submit button */}
+        <button type="button">Submit</button>
+
+      </form>
+
+    </section>
+  )
+}
+
+export default TodayDayDoc
+
+
+
+// 6. additional responsibilities
+
+function AdditionalResponsibilities() {
+
+  // store or receive document links
+
+  return (
+
+    // create a section
+    <section>
+
+      {/* display the section title using h2 */}
+      <h2>Additional Responsibilities</h2>
+
+      <p>
+
+        {/* display if day lead */}
+        If Day Lead:
+
+        {/* add the day lead document link */}
+        <a href="#"> Open Day Lead Doc</a>
+
+      </p>
+
+      {/* display if 1:1 meeting */}
+      {/* create an expandable list using details and summary */}
+
+      <details>
+
+        {/* display show documents */}
+        <summary>If 1:1 Meeting: Show Documents</summary>
+
+        {/* create a list using ul and li */}
+        <ul>
+
+          {/* add the 1:1s document link */}
+          <li>
+            <a href="#">1:1s</a>
+          </li>
+
+          {/* add the wrap document link */}
+          <li>
+            <a href="#">WRAP</a>
+          </li>
+
+          {/* add the weekly survey link */}
+          <li>
+            <a href="#">Weekly Survey</a>
+          </li>
+
+        </ul>
+
+      </details>
+
+    </section>
+  )
+}
+
+export default AdditionalResponsibilities
+
+// 7. weekly progress
+
+// 7. weekly progress
+
+function WeeklyProgress() {
+
+  // receive progress data from App using props
+
+
+  // technical progress:
+  // get all self-assessment scores
+  // calculate the sum using reduce()
+  // calculate the average score
+  // convert the average score into a percentage
+  // exclude missing scores and ooo days
+
+
+  // communication progress:
+  // get all applicable checklist tasks
+  // find completed tasks using filter()
+  // count tasks using length
+  // exclude duplicate tasks
+  // exclude daily tasks on ooo days
+  // divide completed tasks by total tasks
+  // multiply the result by 100
+
+
+  // overall progress:
+  // add technical and communication progress
+  // divide the result by 2
+  // round percentages using Math.round()
+  // handle missing data before calculating percentages
+
+
+  return (
+
+    // create a section
+    <section>
+
+      {/* display the section title using h2 */}
+      <h2>Weekly Progress</h2>
+
+      {/* display the overall progress bar using progress */}
+      <p>Overall Progress</p>
+      <progress value={0} max={100} />
+
+      {/* display the percentage using span */}
+      <span> 0%</span>
+
+      {/* create an expandable section using details */}
+      <details>
+
+        <summary>Show Progress Details</summary>
+
+        {/* display the technical progress bar */}
+        <p>Technical Progress</p>
+        <progress value={0} max={100} />
+
+        {/* display the technical progress percentage */}
+        <span> 0%</span>
+
+        {/* display the communication progress bar */}
+        <p>Communication Progress</p>
+        <progress value={0} max={100} />
+
+        {/* display the communication progress percentage */}
+        <span> 0%</span>
+
+      </details>
+
+    </section>
+  )
+}
+
+export default WeeklyProgress
+
+
+// 8. daily checklist
+
+// 8. daily checklist
+
+function DailyChecklist() {
+
+  // receive checklist data from App using props
+  // check if the selected day is friday
+  // use getDay() to identify friday
+  // add extra weekly tasks on friday
+  // use onChange to update checkbox status
+  // save daily task status by date
+  // save weekly task status by week
+  // update communication progress through App
+
+  return (
+
+    // create a section
+    <section>
+
+      {/* display the section title using h2 */}
+      <h2>Daily Checklist</h2>
+
+      {/* add the calendar link without a checkbox */}
+      <p>
+        <a href="#">Check the Calendar</a>
+      </p>
+
+
+      {/* create a checkbox and link for check shared sheet */}
+
+      <div>
+        <input type="checkbox" id="shared-sheet" />
+
+        <label htmlFor="shared-sheet">
+          <a href="#">Check Shared Sheet</a>
+        </label>
+      </div>
+
+
+      {/* create a checkbox and link for check participant channel */}
+
+      <div>
+        <input type="checkbox" id="participant-channel" />
+
+        <label htmlFor="participant-channel">
+          <a href="#">Check Participant Channel</a>
+        </label>
+      </div>
+
+
+      {/* create a checkbox and link for ask a question in #tech-help */}
+
+      <div>
+        <input type="checkbox" id="tech-help" />
+
+        <label htmlFor="tech-help">
+          <a href="#">Ask a Question in #tech-help</a>
+        </label>
+      </div>
+
+
+      {/* create a checkbox and link for end-of-day review checklist */}
+
+      <div>
+        <input type="checkbox" id="day-review" />
+
+        <label htmlFor="day-review">
+          <a href="#">End-of-Day Review Checklist</a>
+        </label>
+      </div>
+
+
+      {/* if friday, display additional tasks at the top: */}
+      {/* weekly survey */}
+      {/* retro tab */}
+      {/* personal growth */}
+
+      {/* add friday condition later */}
+
+
+      {/* use input type="checkbox" */}
+      {/* connect labels using id and htmlFor */}
+      {/* keep completed tasks visible */}
+
+    </section>
+  )
+}
+
+export default DailyChecklist
+
+
+// 9. weekly reminders
+
+// 9. weekly reminders
+
+function WeeklyReminders() {
+
+  // receive weekly task data from App using props
+  // use onChange to update checkbox status
+  // keep completed tasks checked through friday
+  // reset tasks for a new week
+  // keep previous weeks in history
+  // synchronize matching tasks with DailyChecklist
+  // open ScheduleMeeting when selecting a meeting to schedule
+  // keep meeting scheduling and completion separate
+  // update communication progress through App
+
+  return (
+
+    // create a section
+    <section>
+
+      {/* display the section title using h2 */}
+      <h2>Weekly Reminders</h2>
+
+
+      {/* create a checkbox and calendar link for mentor meeting */}
+
+      <div>
+        <input type="checkbox" id="mentor-meeting" />
+
+        <label htmlFor="mentor-meeting">
+          Mentor Meeting
+        </label>
+
+        <a href="#"> Calendar</a>
+      </div>
+
+
+      {/* create a checkbox and calendar link for 1:1 call */}
+
+      <div>
+        <input type="checkbox" id="one-on-one" />
+
+        <label htmlFor="one-on-one">
+          1:1 Call
+        </label>
+
+        <a href="#"> Calendar</a>
+      </div>
+
+
+      {/* create a checkbox and slack link for communication practice */}
+
+      <div>
+        <input type="checkbox" id="communication" />
+
+        <label htmlFor="communication">
+          Communication Practice
+        </label>
+
+        <a href="#"> Check Slack</a>
+      </div>
+
+
+      {/* create a checkbox and slack link for feedback practice */}
+
+      <div>
+        <input type="checkbox" id="feedback" />
+
+        <label htmlFor="feedback">
+          Feedback Practice
+        </label>
+
+        <a href="#"> Check Slack</a>
+      </div>
+
+
+      {/* create a checkbox and link for weekly survey */}
+
+      <div>
+        <input type="checkbox" id="weekly-survey" />
+
+        <label htmlFor="weekly-survey">
+          Weekly Survey
+        </label>
+
+        <a href="#"> Open Link</a>
+      </div>
+
+
+      {/* create a checkbox and link for retro tab */}
+
+      <div>
+        <input type="checkbox" id="retro-tab" />
+
+        <label htmlFor="retro-tab">
+          Retro Tab
+        </label>
+
+        <a href="#"> Open Link</a>
+      </div>
+
+
+      {/* create a checkbox and link for personal growth */}
+
+      <div>
+        <input type="checkbox" id="personal-growth" />
+
+        <label htmlFor="personal-growth">
+          Personal Growth
+        </label>
+
+        <a href="#"> Open Link</a>
+      </div>
+
+
+      {/* use input type="checkbox" */}
+      {/* connect labels using id and htmlFor */}
+      {/* keep completed tasks visible */}
+      {/* do not cross out completed tasks */}
+
+    </section>
+  )
+}
+
+export default WeeklyReminders
+
+// 10. schedule meeting
+
+// 10. schedule meeting
+
+function ScheduleMeeting() {
+
+  // receive the selected meeting type using props
+  // store the selected date using useState()
+  // store the selected time using useState()
+  // use onChange to update the date and time
+  // use onSubmit to save the meeting
+  // use event.preventDefault() to prevent page refresh
+  // validate the date and time
+  // find the corresponding weekday
+  // send meeting data to App
+  // update the matching day card in WeeklyCalendar
+  // close the form after saving
+
+  return (
+
+    // create a section
+    <section>
+
+      {/* display the section title using h2 */}
+      <h2>Schedule Meeting</h2>
+
+      {/* display the selected meeting type */}
+      <p>Mentor Meeting</p>
+
+      {/* create a form */}
+      <form>
+
+        {/* add input type="date" */}
+
+        <div>
+          <label htmlFor="meeting-date">Date</label>
+
+          <input type="date" id="meeting-date" />
+        </div>
+
+
+        {/* add input type="time" */}
+
+        <div>
+          <label htmlFor="meeting-time">Time</label>
+
+          <input type="time" id="meeting-time" />
+        </div>
+
+
+        {/* add a save meeting button */}
+
+        <button type="button">Save Meeting</button>
+
+      </form>
+
+    </section>
+  )
+}
+
+export default ScheduleMeeting
