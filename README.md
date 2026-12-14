@@ -1,3 +1,4 @@
+
 # TeCohort Hub
 
 Daily tasks, documents, and reminders in one place.
@@ -220,3 +221,7 @@ This project was created as a team project for the Techtonica Hackathon.
 Stay Organized. Track Growth.
 
 #BridgeTheTechGap
+
+
+
+
